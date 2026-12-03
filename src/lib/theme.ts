@@ -29,14 +29,14 @@ function toward(c: Rgb, alvo: number): Rgb {
 export function themeVars(brand: BrandConfig): Record<string, string> {
   const cores = (brand.colors?.primary ?? []).map((s) => rgb(s.hex)).filter(Boolean) as Rgb[];
   if (!cores.length) return {};
-  // Cor "de marca" = a mais saturada entre as não muito claras; segunda = a outra mais saturada.
-  const porSat = [...cores].sort((a, b) => sat(b) - sat(a));
-  const base = porSat.find((c) => lum(c) < 0.8) ?? porSat[0];
-  const segunda = porSat.find((c) => c !== base) ?? mix(base, WHITE, 0.6);
+  // Respeita a ordem do painel: a 1ª cor com tom (nem branca, nem cinza) é a principal; a próxima é a de destaque.
+  const comTom = cores.filter((c) => lum(c) < 0.9 && sat(c) > 30);
+  const base = comTom[0] ?? cores[0];
+  const segunda = comTom[1] ?? mix(base, WHITE, 0.6);
   const clara = cores.find((c) => lum(c) > 0.9) ?? [255, 255, 240];
 
   const profunda = toward(base, 0.18);
-  const destaque = toward(base, 0.4);
+  const destaque = lum(base) >= 0.25 && lum(base) <= 0.65 ? base : toward(base, 0.4);
   return {
     "--color-brand-purple": toHex(profunda),
     "--color-accent": toHex(destaque),
