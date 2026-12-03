@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import { InfoBlock } from "@/components/ui/InfoBlock";
 import { useBrand } from "@/providers/BrandProvider";
 import type { AssetItem } from "@/types/brand";
