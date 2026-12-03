@@ -17,8 +17,8 @@ export function SectionCard({ index }: SectionCardProps) {
 
   return (
     <Reveal>
-      <GlowFrame delay={index % 2 ? 4 : 0} className="h-full">
-        <HoloCard className="w-full">
+      <HoloCard className="h-full">
+        <GlowFrame delay={index % 2 ? 4 : 0} className="w-full">
           <button
             id={cardAnchor(section.id)}
             onClick={() => open(section.id)}
@@ -34,8 +34,8 @@ export function SectionCard({ index }: SectionCardProps) {
               </div>
             </div>
           </button>
-        </HoloCard>
-      </GlowFrame>
+        </GlowFrame>
+      </HoloCard>
     </Reveal>
   );
 }

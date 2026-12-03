@@ -98,7 +98,7 @@
     position: relative; display: flex; width: 100%; border-radius: var(--radius-card);
     transform: rotateX(var(--rx)) rotateY(var(--ry));
     transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
-    touch-action: pan-y; isolation: isolate; clip-path: inset(0 round var(--radius-card));
+    touch-action: pan-y; transform-style: flat;
   }
   .holo[data-active] { transition: transform .12s ease-out, box-shadow .3s; }
   .holo > :first-child { flex: 1; }
