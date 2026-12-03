@@ -23,7 +23,7 @@ export function GlowFrame({ children, className, delay = 0 }: GlowFrameProps) {
   } as CSSProperties;
 
   return (
-    <div ref={ref} style={style} className={cn("relative flex", className)}>
+    <div ref={ref} style={style} className={cn("relative isolate flex", className)}>
       <i className="glow-ring" aria-hidden />
       <i className="glow-halo" aria-hidden />
       {children}

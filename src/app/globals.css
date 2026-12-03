@@ -33,6 +33,7 @@
 @keyframes bg-1 { to { transform: translate(25vw, 30vh) scale(1.2); } }
 @keyframes bg-2 { to { transform: translate(-30vw, -25vh) scale(0.85); } }
 @keyframes bg-3 { to { transform: translate(-20vw, -60vh) scale(1.15); } }
+@keyframes holo-scroll { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 @keyframes fade-in { from { opacity: 0; } }
 @keyframes pop-in { from { opacity: 0; transform: scale(.92) translateY(12px); } }
 @keyframes dots { to { transform: translate(28px, 28px); } }
@@ -68,11 +69,16 @@
   .glow-ring, .glow-halo {
     position: absolute; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
   }
-  .glow-ring { inset: -2px; border-radius: 26px; }
+  /* clip-path recorta mesmo com a camada promovida pela GPU (o overflow+radius falha no celular durante a animação) */
+  .glow-ring { inset: -2px; border-radius: 26px; clip-path: inset(0 round 26px); }
   .glow-halo {
-    inset: -28px; border-radius: 52px;
+    inset: -28px; border-radius: 52px; clip-path: inset(0 round 52px);
     mask: radial-gradient(closest-side, #000 70%, transparent);
   }
+  /* a luz só aparece depois que o card terminou de entrar: card e luz são uma coisa só */
+  .glow-ring, .glow-halo { opacity: 0; transition: opacity .6s ease .7s; }
+  .reveal[data-visible="true"] .glow-ring, .reveal[data-visible="true"] .glow-halo { opacity: 1; }
+  .reveal:not([data-visible="true"]) .glow-ring::before, .reveal:not([data-visible="true"]) .glow-halo::before { animation-play-state: paused; }
   .glow-ring::before, .glow-halo::before {
     content: ""; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1;
     translate: -50% -50%;
@@ -84,6 +90,36 @@
     will-change: transform;
   }
   .glow-halo::before { filter: blur(24px); }
+
+  /* Cards 3D holográficos */
+  .holo-wrap { perspective: 900px; display: flex; }
+  .holo {
+    --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%;
+    position: relative; display: flex; width: 100%; border-radius: var(--radius-card);
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform .5s cubic-bezier(.2,.8,.2,1), box-shadow .5s;
+    touch-action: pan-y; transform-style: flat;
+  }
+  .holo[data-active] { transition: transform .12s ease-out, box-shadow .3s; }
+  .holo > :first-child { flex: 1; }
+  .holo-sheen, .holo-glare { position: absolute; inset: 0; pointer-events: none; border-radius: inherit; z-index: 2; }
+  .holo-sheen {
+    background: linear-gradient(115deg, transparent 28%,
+      color-mix(in srgb, var(--color-brand-yellow) 45%, transparent) 42%,
+      color-mix(in srgb, var(--color-accent) 40%, transparent) 50%,
+      color-mix(in srgb, #fff 55%, transparent) 56%, transparent 72%);
+    background-size: 260% 260%; background-position: var(--mx) var(--my);
+    mix-blend-mode: soft-light; opacity: .9;
+  }
+  .holo-glare {
+    background: radial-gradient(circle at var(--mx) var(--my), color-mix(in srgb, #fff 45%, transparent), transparent 55%);
+    mix-blend-mode: overlay; opacity: 0; transition: opacity .3s;
+  }
+  .holo[data-active] .holo-glare { opacity: 1; }
+  /* sem mouse: o reflexo atravessa o card conforme ele passa pela tela */
+  @supports (animation-timeline: view()) {
+    .holo:not([data-active]) .holo-sheen { animation: holo-scroll linear both; animation-timeline: view(); }
+  }
 
   /* Fundo animado */
   .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }

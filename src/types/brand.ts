@@ -77,6 +77,8 @@ export interface AssetItem {
 }
 
 export interface BrandConfig {
+  /** true nos manuais de clientes (esconde chamadas da WL). Definido pelo site, não pelo painel. */
+  client?: boolean;
   name: string;
   handle: string;
   instagramUrl: string;

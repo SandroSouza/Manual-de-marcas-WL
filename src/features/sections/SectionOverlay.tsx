@@ -80,7 +80,7 @@ export function SectionOverlay({ activeId, onClose }: SectionOverlayProps) {
           <small className="text-sm text-white/50">
             {section.title}
           </small>
-          <h2 className="relative mt-4 font-display text-[clamp(56px,9vw,130px)] font-bold uppercase italic leading-[.88]">
+          <h2 className="relative mt-4 font-display text-[clamp(34px,8vw,130px)] font-bold uppercase italic leading-[.9] [overflow-wrap:anywhere] hyphens-auto text-balance" lang="pt-BR">
             {section.heading(brand)}
           </h2>
         </header>
