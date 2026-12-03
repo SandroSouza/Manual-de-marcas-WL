@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import type { CSSProperties } from "react";
 import { InfoBlock } from "@/components/ui/InfoBlock";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
@@ -27,14 +27,14 @@ const misuses: { label: string; style: CSSProperties; tile?: string }[] = [
 
 export default function LogoSection() {
   const { logo } = useBrand();
-  const primary = logo.full[0];
+  const primary = (logo.full ?? []).find((i) => i.src);
 
   return (
     <>
       <InfoBlock label="Sobre o logo">{logo.about}</InfoBlock>
 
       <div className="mt-3 grid gap-3 md:grid-cols-2">
-        {logo.full.map((item) => (
+        {(logo.full ?? []).filter((i) => i.src).map((item) => (
           <MediaTile key={item.src} item={item} ratio="1.5" sizes="(max-width: 760px) 100vw, 640px" />
         ))}
       </div>
@@ -44,7 +44,7 @@ export default function LogoSection() {
         pretos e a amarela em fundos roxos ou pretos.
       </InfoBlock>
       <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-        {logo.symbols.map((item) => (
+        {(logo.symbols ?? []).filter((i) => i.src).map((item) => (
           <MediaTile key={item.src} item={item} ratio="1" sizes="(max-width: 760px) 50vw, 320px" />
         ))}
       </div>
@@ -111,7 +111,7 @@ export default function LogoSection() {
               ✕
             </span>
             <div className="flex flex-1 items-center justify-center">
-              <Image src={primary.src} alt="" width={300} height={200} className="h-auto w-[85%] rounded-lg" style={m.style} />
+              <Image src={primary?.src ?? logo.symbol} alt="" width={300} height={200} className="h-auto w-[85%] rounded-lg" style={m.style} />
             </div>
             <small className="text-[13px] text-muted">{m.label}</small>
           </div>

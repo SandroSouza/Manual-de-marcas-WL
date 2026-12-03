@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { useKey } from "@/hooks/useKey";

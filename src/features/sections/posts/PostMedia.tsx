@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import { useEffect, useRef } from "react";
 import { useInView } from "@/hooks/useInView";
 import { readableOn } from "@/lib/color";

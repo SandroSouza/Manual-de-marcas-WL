@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage as Image } from "@/components/ui/SafeImage";
 import { useBrand } from "@/providers/BrandProvider";
 import { PostMedia } from "@/features/sections/posts/PostMedia";
 
