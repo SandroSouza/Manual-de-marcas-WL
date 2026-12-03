@@ -143,7 +143,7 @@ function ViewerMedia({ post }: { post: Post }) {
           </button>
         </>
       ) : (
-        <PostMedia post={post} />
+        <PostMedia post={post} large />
       )}
     </div>
   );

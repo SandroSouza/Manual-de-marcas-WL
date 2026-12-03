@@ -16,7 +16,8 @@ import { ScrollTopOnLoad } from "@/components/layout/ScrollTopOnLoad";
 /** O manual completo de uma marca. Recebe os dados por props: não sabe de onde vieram. */
 export function ManualView({ brand: dados, themed = true }: { brand: BrandConfig; themed?: boolean }) {
   const fontes = themed ? themeFonts(dados) : null;
-  const brand = fontes ? { ...dados, typography: { ...dados.typography, fonts: fontes.fonts } } : dados;
+  const base = fontes ? { ...dados, typography: { ...dados.typography, fonts: fontes.fonts } } : dados;
+  const brand = { ...base, client: themed };
   const vars = themed ? { ...themeVars(dados), ...fontes?.vars } : {};
   const tema = Object.entries(vars).map(([k, v]) => `${k}:${v}`).join(";");
   return (
@@ -28,13 +29,13 @@ export function ManualView({ brand: dados, themed = true }: { brand: BrandConfig
           <ScrollTopOnLoad />
           <BackgroundFx />
           <Navbar />
-          <FloatingCta />
+          {!themed && <FloatingCta />}
           <main id="top">
             <Hero />
             <div className="mx-auto max-w-[1280px] p-3">
               <IntroText />
               <SectionGrid />
-              <ClosingCta />
+              {!themed && <ClosingCta />}
             </div>
           </main>
           <Footer />

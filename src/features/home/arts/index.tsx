@@ -7,6 +7,15 @@ import { PostMedia } from "@/features/sections/posts/PostMedia";
 /* Ilustrações dos cards da página inicial. Cada uma lê só o que precisa da marca. */
 
 export function IntroArt() {
+  const { client, logo } = useBrand();
+  if (client && logo?.symbol)
+    return <Image src={logo.symbol} alt="" width={240} height={240} className="h-auto w-[38%] max-w-[200px] object-contain" />;
+  if (client)
+    return (
+      <svg viewBox="0 0 24 24" className="w-[30%] max-w-[140px] text-accent" fill="none" stroke="currentColor" strokeWidth="1.2">
+        <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z" /><path d="M4 5.5v16M8 7h8M8 11h6" />
+      </svg>
+    );
   return <span className="font-display text-[96px] font-semibold tracking-tight md:text-[120px]">WL</span>;
 }
 

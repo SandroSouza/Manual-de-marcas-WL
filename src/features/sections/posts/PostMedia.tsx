@@ -11,10 +11,12 @@ interface PostMediaProps {
   post: Post;
   /** Versão miniatura (card da página inicial). */
   compact?: boolean;
+  /** Versão ampliada (visualizador): carrega a imagem em alta resolução. */
+  large?: boolean;
 }
 
 /** Desenha um post conforme o tipo: imagem, vídeo em loop ou texto na identidade. */
-export function PostMedia({ post, compact = false }: PostMediaProps) {
+export function PostMedia({ post, compact = false, large = false }: PostMediaProps) {
   switch (post.kind) {
     case "image":
       return (
@@ -22,7 +24,8 @@ export function PostMedia({ post, compact = false }: PostMediaProps) {
           src={post.src}
           alt={post.title}
           fill
-          sizes={compact ? "150px" : "(max-width: 760px) 33vw, 420px"}
+          sizes={large ? "(max-width: 760px) 100vw, 1080px" : compact ? "150px" : "(max-width: 760px) 33vw, 420px"}
+          quality={large ? 90 : 75}
           className="object-cover"
         />
       );
