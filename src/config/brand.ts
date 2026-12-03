@@ -34,7 +34,8 @@ export const brand: BrandConfig = {
       "O logo da WL Studio une o mascote, que traz personalidade e irreverência, ao nome em tipografia limpa. Juntos, mostram um estúdio criativo, próximo e confiável.",
     protection: "metade da altura do símbolo",
     minSize: "Mín. 24px",
-    wordmarkFont: "Fredoka Bold",
+    wordmark: "/brand/escrita.png",
+    wordmarkFont: "Gliker",
     full: [
       { src: "/brand/logo-claro.png", label: "Versão principal · fundo claro" },
       { src: "/brand/logo-roxo.png", label: "Versão fundo roxo" },

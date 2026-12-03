@@ -96,6 +96,7 @@ export interface BrandConfig {
     about: string;
     protection: string;
     minSize: string;
+    wordmark: string;
     wordmarkFont: string;
     full: MediaItem[];
     symbols: MediaItem[];

@@ -50,13 +50,16 @@ export default function LogoSection() {
       </div>
 
       <InfoBlock label="Escrita do logo">
-        <div className="font-wordmark text-[clamp(64px,9vw,120px)] font-bold leading-[.85]">
-          WL
-          <br />
-          Stud<span className="relative inline-block">i<i className="absolute top-[.14em] left-1/2 size-[.2em] -translate-x-1/2 rounded-full bg-brand-yellow" /></span>o
-        </div>
+        <Image
+          src={logo.wordmark}
+          alt="Escrita do logo"
+          width={1541}
+          height={1221}
+          sizes="(max-width: 760px) 70vw, 420px"
+          className="h-auto w-[min(70%,420px)]"
+        />
         <p className="mt-5">
-          Letras arredondadas e bem pesadas, com o pingo do “i” sempre na cor amarela. Fonte de referência:{" "}
+          O “WL” é desenhado em letras arredondadas e pesadas, e “Studio” vem logo abaixo, com o “i” sempre em amarelo. Fonte da marca:{" "}
           <b>{logo.wordmarkFont}</b>.
         </p>
       </InfoBlock>

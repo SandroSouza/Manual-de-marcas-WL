@@ -24,13 +24,6 @@ export const fontDisplay = localFont({
   ],
 });
 
-export const fontWordmark = localFont({
-  variable: "--nf-wordmark",
-  display: "swap",
-  preload: false,
-  src: [{ path: "../fonts/fredoka-latin-700-normal.woff2", weight: "700" }],
-});
-
 /** Prévia da Gliker (fonte oficial ainda não enviada). */
 export const fontGliker = localFont({
   variable: "--font-gliker",
@@ -60,6 +53,6 @@ export const fontNomina = localFont({
   ],
 });
 
-export const fontVariables = [fontUi, fontDisplay, fontWordmark, fontGliker, fontSpartan, fontNomina]
+export const fontVariables = [fontUi, fontDisplay, fontGliker, fontSpartan, fontNomina]
   .map((f) => f.variable)
   .join(" ");
