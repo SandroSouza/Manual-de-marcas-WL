@@ -4,6 +4,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { sections } from "@/features/sections/registry";
 import { useSectionNavigator } from "@/features/sections/SectionNavigator";
 import { useBrand } from "@/providers/BrandProvider";
+import { usePathname } from "next/navigation";
 
 /** Ordena os itens em duas colunas: 1-3 à esquerda, 4-6 à direita. */
 const columnOrder = <T,>(items: T[]) => {
@@ -15,6 +16,8 @@ export function Footer() {
   const { instagramUrl } = useBrand();
   const navigator = useSectionNavigator();
   const ordered = columnOrder(sections);
+  const caminho = usePathname();
+  const pdf = `${!caminho || caminho === "/" ? "/wl-studio" : caminho.replace(/\/$/, "")}/pdf`;
 
   return (
     <footer className="relative mt-3 grid w-full gap-8 overflow-hidden rounded-t-card bg-ink px-4 pt-14 pb-[120px] text-white md:grid-cols-[1fr_2fr] md:gap-10 md:px-10 md:pt-[120px] md:pb-[140px]">
@@ -25,6 +28,14 @@ export function Footer() {
       <div className="relative">
         <BrandMark className="text-[22px] md:text-[26px]" />
         <p className="mt-3.5 text-sm text-white/60">Manual da Marca criado por WL Studio ®</p>
+        <a
+          href={pdf}
+          target="_blank"
+          rel="noopener"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-ink transition-opacity hover:opacity-85"
+        >
+          Baixar PDF ↓
+        </a>
         <a
           href={instagramUrl}
           target="_blank"
