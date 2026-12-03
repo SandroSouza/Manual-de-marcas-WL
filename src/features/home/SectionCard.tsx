@@ -1,6 +1,6 @@
 "use client";
 
-import { cardAnchor, sectionNumber, sections } from "@/features/sections/registry";
+import { cardAnchor, sections } from "@/features/sections/registry";
 import { useSectionNavigator } from "@/features/sections/SectionNavigator";
 import { GlowFrame } from "@/components/ui/GlowFrame";
 import { Reveal } from "@/components/ui/Reveal";
@@ -30,7 +30,6 @@ export function SectionCard({ index }: SectionCardProps) {
               <h3 className="text-xl font-medium">{section.title}</h3>
               <p className="mt-1 text-sm text-muted">{section.tagline}</p>
             </div>
-            <span className="text-sm text-muted">{sectionNumber(index)}</span>
           </div>
         </button>
       </GlowFrame>

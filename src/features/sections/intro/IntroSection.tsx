@@ -18,8 +18,7 @@ export default function IntroSection() {
 
       <div className="mt-3 grid gap-3 md:grid-cols-3">
         {pillars.map((p) => (
-          <div key={p.key} className="surface flex min-h-[260px] flex-col justify-between p-6 md:px-8 md:py-9">
-            <span className="text-sm font-medium text-accent">({p.key})</span>
+          <div key={p.key} className="surface flex min-h-[260px] flex-col justify-end p-6 md:px-8 md:py-9">
             <div>
               <DisplayTitle className="text-[44px]">{p.title}</DisplayTitle>
               <p className="mt-2 leading-relaxed text-muted">{p.text}</p>

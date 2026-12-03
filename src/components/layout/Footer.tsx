@@ -1,7 +1,7 @@
 "use client";
 
 import { BrandMark } from "@/components/ui/BrandMark";
-import { sectionNumber, sections } from "@/features/sections/registry";
+import { sections } from "@/features/sections/registry";
 import { useSectionNavigator } from "@/features/sections/SectionNavigator";
 import { useBrand } from "@/providers/BrandProvider";
 
@@ -14,7 +14,7 @@ const columnOrder = <T,>(items: T[]) => {
 export function Footer() {
   const { instagramUrl } = useBrand();
   const navigator = useSectionNavigator();
-  const ordered = columnOrder(sections.map((s, i) => ({ ...s, number: sectionNumber(i) })));
+  const ordered = columnOrder(sections);
 
   return (
     <footer className="relative mt-3 grid w-full gap-8 overflow-hidden rounded-t-card bg-ink px-4 pt-14 pb-[120px] text-white md:grid-cols-[1fr_2fr] md:gap-10 md:px-10 md:pt-[120px] md:pb-[140px]">
@@ -46,7 +46,6 @@ export function Footer() {
               onClick={() => navigator.open(s.id)}
               className="flex w-full flex-wrap items-center gap-2 py-[18px] text-left text-sm font-medium transition-opacity hover:opacity-70 md:gap-4 md:py-6 md:text-base"
             >
-              <small className="text-[11px] font-normal text-white/50 md:text-[13px]">{s.number}</small>
               {s.title}
             </button>
           </li>

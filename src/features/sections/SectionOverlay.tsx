@@ -6,7 +6,7 @@ import { BrandMark } from "@/components/ui/BrandMark";
 import { useKey } from "@/hooks/useKey";
 import { useBrand } from "@/providers/BrandProvider";
 import { cn } from "@/lib/cn";
-import { cardAnchor, sectionNumber, sections } from "./registry";
+import { cardAnchor, sections } from "./registry";
 
 interface SectionOverlayProps {
   activeId: string | null;
@@ -78,7 +78,7 @@ export function SectionOverlay({ activeId, onClose }: SectionOverlayProps) {
         <header className="relative overflow-hidden rounded-card bg-ink px-5 pt-12 pb-9 text-white md:px-[6%] md:pt-20 md:pb-16">
           <div className="pointer-events-none absolute -top-[20vw] -right-[10vw] h-[50vw] w-[50vw] rounded-full bg-[#8455ea55] blur-[90px]" />
           <small className="text-sm text-white/50">
-            {sectionNumber(index)} {section.title}
+            {section.title}
           </small>
           <h2 className="relative mt-4 font-display text-[clamp(56px,9vw,130px)] font-bold uppercase italic leading-[.88]">
             {section.heading(brand)}

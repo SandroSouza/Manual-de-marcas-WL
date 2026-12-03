@@ -1,6 +1,6 @@
 "use client";
 
-import { sectionNumber, sections } from "@/features/sections/registry";
+import { sections } from "@/features/sections/registry";
 import { useSectionNavigator } from "@/features/sections/SectionNavigator";
 import { cn } from "@/lib/cn";
 
@@ -18,7 +18,7 @@ export function ContentMenu({ open, onClose }: ContentMenuProps) {
         open ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
       )}
     >
-      {sections.map((s, i) => (
+      {sections.map((s) => (
         <button
           key={s.id}
           onClick={() => {
@@ -27,7 +27,6 @@ export function ContentMenu({ open, onClose }: ContentMenuProps) {
           }}
           className="flex w-full gap-2.5 rounded-[10px] px-3 py-2.5 text-left text-[15px] font-medium hover:bg-bg"
         >
-          <small className="text-muted">{sectionNumber(i)}</small>
           {s.title}
         </button>
       ))}
