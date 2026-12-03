@@ -2,7 +2,7 @@
 
 import { cardAnchor, sections } from "@/features/sections/registry";
 import { useSectionNavigator } from "@/features/sections/SectionNavigator";
-import { GlowFrame } from "@/components/ui/GlowFrame";
+import { HoloCard } from "@/components/ui/HoloCard";
 import { Reveal } from "@/components/ui/Reveal";
 
 interface SectionCardProps {
@@ -16,7 +16,7 @@ export function SectionCard({ index }: SectionCardProps) {
 
   return (
     <Reveal>
-      <GlowFrame delay={index % 2 ? 4 : 0} className="h-full">
+      <HoloCard className="h-full">
         <button
           id={cardAnchor(section.id)}
           onClick={() => open(section.id)}
@@ -32,7 +32,7 @@ export function SectionCard({ index }: SectionCardProps) {
             </div>
           </div>
         </button>
-      </GlowFrame>
+      </HoloCard>
     </Reveal>
   );
 }
