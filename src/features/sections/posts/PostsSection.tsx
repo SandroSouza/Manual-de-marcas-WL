@@ -1,9 +1,12 @@
 "use client";
 
+import { useCallback, useState } from "react";
+
 import { InfoBlock } from "@/components/ui/InfoBlock";
 import { DisplayTitle } from "@/components/ui/DisplayTitle";
 import { useBrand } from "@/providers/BrandProvider";
 import { PostMedia } from "./PostMedia";
+import { PostViewer } from "./PostViewer";
 
 const FEED_SIZE = 6;
 
@@ -11,18 +14,28 @@ export default function PostsSection() {
   const { posts } = useBrand();
   // O feed é exibido como no Instagram: o primeiro post fica embaixo à direita.
   const feed = posts.items.slice(0, FEED_SIZE).reverse();
+  const [viewing, setViewing] = useState<number | null>(null);
+  const closeViewer = useCallback(() => setViewing(null), [setViewing]);
 
   return (
     <>
       <InfoBlock label="Sobre os posts">{posts.about}</InfoBlock>
 
       <div className="surface mt-3 grid grid-cols-3 gap-1 overflow-hidden p-1">
-        {feed.map((post) => (
-          <div key={post.title} className="relative aspect-[4/5] overflow-hidden first:rounded-tl-[20px] nth-3:rounded-tr-[20px] nth-last-3:rounded-bl-[20px] last:rounded-br-[20px]">
+        {feed.map((post, i) => (
+          <button
+            key={post.title}
+            onClick={() => setViewing(i)}
+            aria-label={`Abrir post: ${post.title}`}
+            className="group relative aspect-[4/5] overflow-hidden first:rounded-tl-[20px] nth-3:rounded-tr-[20px] nth-last-3:rounded-bl-[20px] last:rounded-br-[20px]"
+          >
             <PostMedia post={post} />
-          </div>
+            <span className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/20" />
+          </button>
         ))}
       </div>
+
+      <PostViewer posts={feed} index={viewing} onChange={setViewing} onClose={closeViewer} />
 
       <InfoBlock label="Formatos">Tamanhos padrão para cada tipo de publicação.</InfoBlock>
       <div className="mt-3 grid gap-3 md:grid-cols-3">
