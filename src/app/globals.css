@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+/* ===== Tokens de design ===== */
+@theme {
+  --color-bg: #ededed;
+  --color-ink: #0f0f0f;
+  --color-muted: #808080;
+  --color-line: #e1e1e3;
+  --color-accent: #8455ea;
+  --color-brand-purple: #4a3268;
+  --color-brand-yellow: #fed234;
+  --color-brand-ivory: #fffff0;
+
+  --font-sans: var(--nf-ui), system-ui, sans-serif;
+  --font-display: var(--nf-display), "Arial Narrow", sans-serif;
+  --font-wordmark: var(--nf-wordmark), sans-serif;
+
+  --radius-card: 24px;
+
+  --animate-rot: rot 8s linear infinite;
+}
+
+@keyframes rot { to { rotate: 360deg; } }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+@keyframes drift-1 { to { transform: translate(-18vw, -12vh) scale(1.15); } }
+@keyframes drift-2 { to { transform: translate(30vw, 25vh) scale(0.85); } }
+@keyframes drift-3 { to { transform: translate(-25vw, 30vh) scale(1.2); } }
+@keyframes bg-1 { to { transform: translate(25vw, 30vh) scale(1.2); } }
+@keyframes bg-2 { to { transform: translate(-30vw, -25vh) scale(0.85); } }
+@keyframes bg-3 { to { transform: translate(-20vw, -60vh) scale(1.15); } }
+@keyframes dots { to { transform: translate(28px, 28px); } }
+
+@layer base {
+  html, body { overflow-x: hidden; }
+  body { background: var(--color-bg); color: var(--color-ink); -webkit-font-smoothing: antialiased; }
+}
+
+@layer components {
+  /* Superfície em alto relevo (cards e blocos brancos) */
+  .surface {
+    background: linear-gradient(150deg, #fff 0%, #fbfbfc 55%, #f3f3f5 100%);
+    border-radius: var(--radius-card);
+    box-shadow:
+      inset 1.5px 1.5px 0 #fff,
+      inset -1px -1px 0 #0000000a,
+      0 1px 2px #00000008,
+      0 18px 40px -18px #2a1a4a33,
+      0 6px 14px -8px #0000001a;
+  }
+
+  /* Vidro do banner */
+  .glass {
+    background: linear-gradient(135deg, #ffffff0d, #ffffff02 60%, #ffffff08);
+    border: 1px solid #ffffff1f;
+    backdrop-filter: blur(8px) saturate(160%);
+    -webkit-backdrop-filter: blur(8px) saturate(160%);
+    box-shadow: inset 0 1px 0 #ffffff33, inset 1px 0 0 #ffffff14, 0 20px 60px #0003;
+  }
+
+  /* Luz girando atrás do card — só transform anima (camada da GPU) */
+  .glow-ring, .glow-halo {
+    position: absolute; z-index: -1; overflow: hidden; pointer-events: none; contain: strict;
+  }
+  .glow-ring { inset: -2px; border-radius: 26px; }
+  .glow-halo {
+    inset: -28px; border-radius: 52px;
+    mask: radial-gradient(closest-side, #000 70%, transparent);
+  }
+  .glow-ring::before, .glow-halo::before {
+    content: ""; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1;
+    translate: -50% -50%;
+    background: conic-gradient(#8455ea 0deg, #8455ea 25deg, #8455ea00 90deg, #8455ea00 150deg,
+      #fed234 180deg, #fed234 205deg, #fed23400 270deg, #8455ea00 330deg, #8455ea 360deg);
+    animation: var(--animate-rot);
+    animation-delay: var(--glow-delay, 0s);
+    animation-play-state: var(--glow-state, paused);
+    will-change: transform;
+  }
+  .glow-halo::before { filter: blur(24px); }
+
+  /* Fundo animado */
+  .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .bgfx > b { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; will-change: transform; }
+  .bgfx > b:nth-child(1) { width: 45vw; height: 45vw; left: -10vw; top: 20vh; background: #c9b6f2; animation: bg-1 28s ease-in-out infinite alternate; }
+  .bgfx > b:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; top: 55vh; background: #fde69a; animation: bg-2 34s ease-in-out infinite alternate; }
+  .bgfx > b:nth-child(3) { width: 30vw; height: 30vw; left: 40vw; top: 110vh; background: #d9cdf7; animation: bg-3 40s ease-in-out infinite alternate; }
+  .bgfx > i {
+    position: absolute; inset: -50%; will-change: transform;
+    background-image: radial-gradient(#4a326814 1px, transparent 1.2px);
+    background-size: 28px 28px; animation: dots 60s linear infinite;
+  }
+
+  /* Luzes do banner */
+  .hero-light { position: absolute; border-radius: 50%; filter: blur(90px); will-change: transform; }
+
+  /* Entrada suave ao rolar */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 1s, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .reveal[data-visible="true"] { opacity: 1; transform: none; }
+
+  /* Linhas de grade do banner */
+  .hero-grid::before {
+    content: ""; position: absolute; inset: 0; z-index: 1;
+    background: repeating-linear-gradient(90deg, #ffffff06 0 1px, transparent 1px 60px);
+  }
+
+  .mask-border {
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+}
+
+@media (max-width: 760px) {
+  .glow-halo { inset: -18px; }
+  .glow-halo::before { filter: blur(16px); }
+  .bgfx > b { filter: blur(50px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+}
