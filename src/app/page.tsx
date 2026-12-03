@@ -1,37 +1,14 @@
-import { brand } from "@/config/brand";
-import { BrandProvider } from "@/providers/BrandProvider";
-import { ToastProvider } from "@/providers/ToastProvider";
-import { SectionNavigator } from "@/features/sections/SectionNavigator";
-import { BackgroundFx } from "@/components/ui/BackgroundFx";
-import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
-import { FloatingCta } from "@/components/layout/FloatingCta";
-import { Hero } from "@/features/home/Hero";
-import { IntroText } from "@/features/home/IntroText";
-import { SectionGrid } from "@/features/home/SectionGrid";
-import { ClosingCta } from "@/features/home/ClosingCta";
-import { ScrollTopOnLoad } from "@/components/layout/ScrollTopOnLoad";
+import { brand as fallbackBrand } from "@/config/brand";
+import { ManualView } from "@/features/manual/ManualView";
+import { findManual } from "@/server/manuals";
 
-export default function HomePage() {
-  return (
-    <BrandProvider brand={brand}>
-      <ToastProvider>
-        <SectionNavigator>
-          <ScrollTopOnLoad />
-          <BackgroundFx />
-          <Navbar />
-          <FloatingCta />
-          <main id="top">
-            <Hero />
-            <div className="mx-auto max-w-[1280px] p-3">
-              <IntroText />
-              <SectionGrid />
-              <ClosingCta />
-            </div>
-          </main>
-          <Footer />
-        </SectionNavigator>
-      </ToastProvider>
-    </BrandProvider>
-  );
+/** Página inicial: o manual da própria WL (público). Atualiza a cada minuto. */
+export const revalidate = 60;
+
+const WL_SLUG = "wl-studio";
+
+export default async function HomePage() {
+  // Se o banco estiver fora do ar, o site continua no ar com a versão fixa.
+  const manual = await findManual(WL_SLUG).catch(() => null);
+  return <ManualView brand={manual?.publicado ? manual.dados : fallbackBrand} />;
 }
