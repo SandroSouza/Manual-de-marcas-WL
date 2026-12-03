@@ -27,7 +27,7 @@ export function Navbar() {
           aria-expanded={menuOpen}
           className="flex items-center gap-2 rounded-xl bg-white px-3.5 py-2.5 text-[13px] font-medium text-ink shadow-[0_4px_20px_#0001] md:px-[18px] md:py-3 md:text-sm"
         >
-          ☰ Conteúdo
+          {menuOpen ? "✕ Fechar" : "☰ Conteúdo"}
         </button>
       </nav>
       <ContentMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
