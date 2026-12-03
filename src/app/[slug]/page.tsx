@@ -27,5 +27,5 @@ export default async function ClientManualPage({ params }: Props) {
   const liberado = manual.publico || (manual.senhaHash !== null && (await hasAccess(slug, manual.senhaHash)));
   if (!liberado) return <PasswordGate slug={slug} cliente={manual.cliente} />;
 
-  return <ManualView brand={manual.dados} />;
+  return <ManualView brand={manual.dados} themed={slug !== "wl-studio"} />;
 }

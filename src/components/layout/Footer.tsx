@@ -20,7 +20,7 @@ export function Footer() {
     <footer className="relative mt-3 grid w-full gap-8 overflow-hidden rounded-t-card bg-ink px-4 pt-14 pb-[120px] text-white md:grid-cols-[1fr_2fr] md:gap-10 md:px-10 md:pt-[120px] md:pb-[140px]">
       <div
         aria-hidden
-        className="pointer-events-none absolute -bottom-[55%] left-1/2 h-[90%] w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,#8455eacc,#8455ea44_55%,transparent)] blur-[30px]"
+        className="pointer-events-none absolute -bottom-[55%] left-1/2 h-[90%] w-4/5 -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-accent)_80%,transparent),color-mix(in_srgb,var(--color-accent)_27%,transparent)_55%,transparent)] blur-[30px]"
       />
       <div className="relative">
         <BrandMark className="text-[22px] md:text-[26px]" />

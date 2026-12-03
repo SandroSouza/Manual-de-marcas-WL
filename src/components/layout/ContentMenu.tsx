@@ -40,7 +40,7 @@ export function ContentMenu({ open, onClose }: ContentMenuProps) {
         onMouseLeave={() => setHovered(null)}
         className={cn(
           "fixed top-[66px] right-4 z-30 w-[240px] origin-top-right rounded-2xl border border-white/15 p-2 md:top-[76px] md:right-10",
-          "bg-[#4a3268e6] shadow-[inset_0_1px_0_#ffffff26,0_24px_60px_-12px_#2a1a4a99] backdrop-blur-xl backdrop-saturate-150",
+          "bg-[color-mix(in_srgb,var(--color-brand-purple)_90%,transparent)] shadow-[inset_0_1px_0_#ffffff26,0_24px_60px_-12px_#2a1a4a99] backdrop-blur-xl backdrop-saturate-150",
           "transition-[transform,opacity] duration-500 ease-[cubic-bezier(.2,.9,.3,1.2)]",
           open ? "scale-100 opacity-100" : "pointer-events-none scale-[.3] opacity-0",
         )}

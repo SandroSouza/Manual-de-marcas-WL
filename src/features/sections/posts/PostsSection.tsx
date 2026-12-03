@@ -47,7 +47,7 @@ export default function PostsSection() {
                 width: f.ratio[0] * 1.6,
                 height: f.ratio[1] * 1.6,
                 boxShadow: f.multiple
-                  ? "12px 12px 0 -2px #fff,12px 12px 0 0 #8455ea55,24px 24px 0 -2px #fff,24px 24px 0 0 #8455ea33"
+                  ? "12px 12px 0 -2px #fff,12px 12px 0 0 color-mix(in srgb,var(--color-accent) 33%,transparent),24px 24px 0 -2px #fff,24px 24px 0 0 color-mix(in srgb,var(--color-accent) 20%,transparent)"
                   : undefined,
               }}
             >

@@ -6,10 +6,16 @@
   --color-ink: #0f0f0f;
   --color-muted: #5c5c66;
   --color-line: #e1e1e3;
-  --color-accent: #8455ea;
+  --color-accent: var(--color-accent);
   --color-brand-purple: #4a3268;
-  --color-brand-yellow: #fed234;
+  --color-brand-yellow: var(--color-brand-yellow);
   --color-brand-ivory: #fffff0;
+  --color-hero: #0a0810;
+  --color-hero-1: #4b2a9a;
+  --color-hero-2: #2a1866;
+  --color-soft-1: #c9b6f2;
+  --color-soft-2: #fde69a;
+  --color-soft-3: #d9cdf7;
 
   --font-sans: var(--nf-ui), system-ui, sans-serif;
   --font-display: var(--nf-display), "Arial Narrow", sans-serif;
@@ -70,8 +76,8 @@
   .glow-ring::before, .glow-halo::before {
     content: ""; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1;
     translate: -50% -50%;
-    background: conic-gradient(#8455ea 0deg, #8455ea 25deg, #8455ea00 90deg, #8455ea00 150deg,
-      #fed234 180deg, #fed234 205deg, #fed23400 270deg, #8455ea00 330deg, #8455ea 360deg);
+    background: conic-gradient(var(--color-accent) 0deg, var(--color-accent) 25deg, transparent 90deg, transparent 150deg,
+      var(--color-brand-yellow) 180deg, var(--color-brand-yellow) 205deg, transparent 270deg, transparent 330deg, var(--color-accent) 360deg);
     animation: var(--animate-rot);
     animation-delay: var(--glow-delay, 0s);
     animation-play-state: var(--glow-state, paused);
@@ -82,12 +88,12 @@
   /* Fundo animado */
   .bgfx { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
   .bgfx > b { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.35; will-change: transform; }
-  .bgfx > b:nth-child(1) { width: 45vw; height: 45vw; left: -10vw; top: 20vh; background: #c9b6f2; animation: bg-1 28s ease-in-out infinite alternate; }
-  .bgfx > b:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; top: 55vh; background: #fde69a; animation: bg-2 34s ease-in-out infinite alternate; }
-  .bgfx > b:nth-child(3) { width: 30vw; height: 30vw; left: 40vw; top: 110vh; background: #d9cdf7; animation: bg-3 40s ease-in-out infinite alternate; }
+  .bgfx > b:nth-child(1) { width: 45vw; height: 45vw; left: -10vw; top: 20vh; background: var(--color-soft-1); animation: bg-1 28s ease-in-out infinite alternate; }
+  .bgfx > b:nth-child(2) { width: 38vw; height: 38vw; right: -8vw; top: 55vh; background: var(--color-soft-2); animation: bg-2 34s ease-in-out infinite alternate; }
+  .bgfx > b:nth-child(3) { width: 30vw; height: 30vw; left: 40vw; top: 110vh; background: var(--color-soft-3); animation: bg-3 40s ease-in-out infinite alternate; }
   .bgfx > i {
     position: absolute; inset: -50%; will-change: transform;
-    background-image: radial-gradient(#4a326814 1px, transparent 1.2px);
+    background-image: radial-gradient(color-mix(in srgb, var(--color-brand-purple) 8%, transparent) 1px, transparent 1.2px);
     background-size: 28px 28px; animation: dots 60s linear infinite;
   }
 
