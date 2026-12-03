@@ -16,7 +16,7 @@ export function Navbar() {
       <nav
         className={cn(
           "fixed inset-x-0 top-0 z-20 flex items-center justify-between border-b px-4 py-2.5 backdrop-blur-[10px] backdrop-saturate-[1.4] transition-colors duration-300 md:px-10 md:py-3.5",
-          pastHero ? "border-black/5 bg-[#edededcc] text-ink" : "border-white/10 bg-[#0a081066] text-white",
+          pastHero ? "border-black/5 bg-[#edededcc] text-ink" : "border-white/10 bg-[color-mix(in_srgb,var(--color-hero)_40%,transparent)] text-white",
         )}
       >
         <a href="#top" aria-label="Início">

@@ -110,7 +110,7 @@ function PostHeader() {
   const { handle, logo } = useBrand();
   return (
     <header className="flex items-center gap-3 px-3.5 py-3">
-      <span className="rounded-full bg-[conic-gradient(#fed234,#8455ea,#4a3268,#fed234)] p-[2px]">
+      <span className="rounded-full bg-[conic-gradient(var(--color-brand-yellow),var(--color-accent),var(--color-brand-purple),var(--color-brand-yellow))] p-[2px]">
         <span className="block rounded-full bg-white p-[2px]">
           <Image src={logo.symbol} alt="" width={32} height={32} className="size-8 rounded-full bg-brand-ivory object-contain p-0.5" />
         </span>

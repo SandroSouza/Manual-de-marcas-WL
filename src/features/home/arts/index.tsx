@@ -18,7 +18,7 @@ export function LogoArt() {
       alt=""
       width={240}
       height={276}
-      className="h-auto w-[42%] max-w-[240px] drop-shadow-[0_20px_30px_#8455ea40]"
+      className="h-auto w-[42%] max-w-[240px] drop-shadow-[0_20px_30px_color-mix(in_srgb,var(--color-accent)_25%,transparent)]"
     />
   );
 }
@@ -77,7 +77,7 @@ export function AssetsArt() {
       {icons.map((icon) => (
         <div
           key={icon}
-          className="flex size-16 items-center justify-center rounded-[20px] border border-line bg-white text-2xl text-accent shadow-[0_18px_30px_#8455ea33] md:size-[90px] md:text-[34px]"
+          className="flex size-16 items-center justify-center rounded-[20px] border border-line bg-white text-2xl text-accent shadow-[0_18px_30px_color-mix(in_srgb,var(--color-accent)_20%,transparent)] md:size-[90px] md:text-[34px]"
         >
           {icon}
         </div>

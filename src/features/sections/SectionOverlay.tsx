@@ -76,7 +76,7 @@ export function SectionOverlay({ activeId, onClose }: SectionOverlayProps) {
         </div>
 
         <header className="relative overflow-hidden rounded-card bg-ink px-5 pt-12 pb-9 text-white md:px-[6%] md:pt-20 md:pb-16">
-          <div className="pointer-events-none absolute -top-[20vw] -right-[10vw] h-[50vw] w-[50vw] rounded-full bg-[#8455ea55] blur-[90px]" />
+          <div className="pointer-events-none absolute -top-[20vw] -right-[10vw] h-[50vw] w-[50vw] rounded-full bg-[color-mix(in_srgb,var(--color-accent)_33%,transparent)] blur-[90px]" />
           <small className="text-sm text-white/50">
             {section.title}
           </small>

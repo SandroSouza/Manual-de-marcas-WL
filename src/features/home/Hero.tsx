@@ -3,15 +3,15 @@
 import { useBrand } from "@/providers/BrandProvider";
 
 const lights = [
-  "left-1/4 top-[35%] size-[55vw] bg-[#4b2a9a] animate-[drift-1_14s_ease-in-out_infinite_alternate]",
-  "left-[5%] top-[10%] size-[40vw] bg-[#2a1866] opacity-45 animate-[drift-2_18s_ease-in-out_infinite_alternate]",
-  "left-[60%] top-[15%] size-[35vw] bg-[#8455ea55] animate-[drift-3_16s_ease-in-out_infinite_alternate]",
+  "left-1/4 top-[35%] size-[55vw] bg-hero-1 animate-[drift-1_14s_ease-in-out_infinite_alternate]",
+  "left-[5%] top-[10%] size-[40vw] bg-hero-2 opacity-45 animate-[drift-2_18s_ease-in-out_infinite_alternate]",
+  "left-[60%] top-[15%] size-[35vw] bg-[color-mix(in_srgb,var(--color-accent)_33%,transparent)] animate-[drift-3_16s_ease-in-out_infinite_alternate]",
 ];
 
 export function Hero() {
   const { heroTitle, heroText } = useBrand();
   return (
-    <section className="hero-grid relative flex h-svh min-h-[620px] w-full items-center justify-center overflow-hidden bg-[#0a0810]">
+    <section className="hero-grid relative flex h-svh min-h-[620px] w-full items-center justify-center overflow-hidden bg-hero">
       <div className="pointer-events-none absolute -inset-[20%]" aria-hidden>
         {lights.map((cls) => (
           <b key={cls} className={`hero-light ${cls}`} />

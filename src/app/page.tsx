@@ -10,5 +10,5 @@ const WL_SLUG = "wl-studio";
 export default async function HomePage() {
   // Se o banco estiver fora do ar, o site continua no ar com a versão fixa.
   const manual = await findManual(WL_SLUG).catch(() => null);
-  return <ManualView brand={manual?.publicado ? manual.dados : fallbackBrand} />;
+  return <ManualView brand={manual?.publicado ? manual.dados : fallbackBrand} themed={false} />;
 }

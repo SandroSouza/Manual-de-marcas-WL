@@ -24,6 +24,8 @@ export interface FontSpec {
   name: string;
   /** Valor CSS de font-family (normalmente uma variável de next/font). */
   family: string;
+  /** Arquivo da fonte enviado pelo painel (.woff2/.woff/.ttf/.otf). */
+  file?: string;
   weights: number[];
   italic?: boolean;
   dark?: boolean;
@@ -101,6 +103,8 @@ export interface BrandConfig {
     full: MediaItem[];
     symbols: MediaItem[];
   };
+  /** Tema automático: nomes das fontes (de typography.fonts) usadas no site. */
+  theme?: { titleFont?: string; textFont?: string };
   colors: {
     title: string;
     about: string;
